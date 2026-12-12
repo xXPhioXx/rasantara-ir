@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#163b2b" />
+  <meta name="description" content="Rasantara — mesin pencari resep Nusantara dengan BM25, Dense Retrieval, dan Hybrid RRF." />
+  <title>Rasantara — Temukan rasa, jelajahi Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar wrap">
+      <a class="brand" href="#beranda" aria-label="Rasantara, kembali ke awal">
+      <img src="./assets/logo.svg" class="brand-logo" alt="" />
+      <span>rasa<span class="brand-alt">ntara.</span></span>
+    </a>
+      <nav aria-label="Navigasi utama" class="nav-links">
+        <a class="nav-current" href="#cari">Cari resep</a>
+        <a href="#jelajah">Inspirasi</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+      <div class="topbar-right"><span class="live-dot" id="apiDot"></span><span id="apiStatus">Memeriksa mesin...</span></div>
+    </header>
+
+    <main id="beranda">
+      <section class="hero wrap" aria-labelledby="heroTitle">
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> LEBIH DARI SEKADAR RESEP</div>
+          <h1 id="heroTitle">Setiap rasa punya<br /><em>ceritanya sendiri.</em></h1>
+          <p>Temukan masakan khas Nusantara dalam satu pencarian. Dari bahan yang kamu punya, sampai hidangan yang ingin kamu buat.</p>
+          <div class="hero-tags"><span>✦ 8.198 koleksi resep</span><span>✦ 5 metode pencarian</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-circle art-circle-one"></div><div class="art-circle art-circle-two"></div>
+          <span class="art-leaf leaf-1">✳</span><span class="art-leaf leaf-2">✽</span>
+          <div class="hero-dish">
+          <div class="hero-dish-inner">
+            <img src="./assets/kari.svg" class="hero-kari" alt="" />
+          </div>
+        </div>
+          <div class="floating-card card-left"><span>🌿</span><div><strong>47</strong><small>istilah dinormalisasi</small></div></div>
+          <div class="floating-card card-right"><span>✨</span><div><strong>Rasa lokal</strong><small>dalam satu pencarian</small></div></div>
+          <div class="art-caption">MASAKAN KITA • CERITA KITA</div>
+        </div>
+      </section>
+
+      <section class="search-wrap wrap" id="cari" aria-label="Form pencarian resep">
+        <form id="searchForm" class="search-panel">
+          <div class="search-head"><span class="mini-badge">𖹭 MULAI JELAJAH</span><span class="shortcut">Ctrl + K untuk mencari</span></div>
+          <label for="searchInput" class="search-label">Mau masak apa hari ini?</label>
+          <div class="search-row">
+            <div class="search-input-area"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" maxlength="180" autocomplete="off" placeholder="Coba: soto ayam, tumis kangkung, ayam pakai sereh..." aria-label="Kueri pencarian" /></div>
+            <button class="search-button" type="submit" id="searchButton">Cari resep <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="search-options">
+            <div class="option-block"><span class="option-label">CARI BERDASARKAN</span><div class="segmented" role="group" aria-label="Mode pencarian"><button type="button" class="segment active" data-mode="Resep" aria-pressed="true">Nama resep</button><button type="button" class="segment" data-mode="Bahan" aria-pressed="false">Bahan masakan</button></div></div>
+            <div class="option-block method-block"><label class="option-label" for="methodSelect">METODE PENCARIAN</label><div class="select-wrap"><select id="methodSelect"><option value="Hybrid">Hybrid RRF</option><option value="BM25">BM25</option><option value="BM25-Field">BM25-Field</option><option value="BM25-Field+QE">BM25-Field + QE</option><option value="Dense">Dense Retrieval</option></select><span>⌄</span></div></div>
+            <div class="option-block topk-block"><label class="option-label" for="topK">JUMLAH HASIL</label><div class="select-wrap"><select id="topK"><option value="3">3 resep</option><option value="5" selected>5 resep</option><option value="10">10 resep</option></select><span>⌄</span></div></div>
+          </div>
+        </form>
+        <div class="suggestions"><span>COBA CARI</span><div class="suggestion-list"><button type="button" data-query="soto ayam">Soto ayam ↗</button><button type="button" data-query="tumis kangkung">Tumis kangkung ↗</button><button type="button" data-query="ayam bakar madu">Ayam bakar madu ↗</button><button type="button" data-query="sayur asem">Sayur asem ↗</button></div></div>
+      </section>
+
+      <section id="notice" class="notice wrap hidden" role="status" aria-live="polite"></section>
+
+      <section class="explore wrap" id="jelajah">
+        <div class="section-heading"><div><span class="kicker">DARI DAPUR KE MEJA MAKAN</span><h2 id="resultsHeading">Inspirasi untuk hari ini<span class="heading-dot">°❀⋆.ೃ࿔</span></h2></div><span id="resultsSubheading" class="results-caption">Mulai dari yang familiar, temukan yang baru.</span></div>
+        <div class="inspiration-grid" id="inspiration">
+          <button class="inspiration-card insp-1" data-query="soto ayam"><span class="inspiration-emoji">🥣</span><span class="inspiration-meta">HANGAT & BERKUAH</span><strong>Soto ayam</strong><span class="inspiration-link">Temukan resep <span>↗</span></span></button>
+          <button class="inspiration-card insp-2" data-query="tumis kangkung"><span class="inspiration-emoji">🥬</span><span class="inspiration-meta">SAYUR SEHARI-HARI</span><strong>Tumis kangkung</strong><span class="inspiration-link">Temukan resep <span>↗</span></span></button>
+          <button class="inspiration-card insp-3" data-query="ayam bakar madu"><span class="inspiration-emoji">🍗</span><span class="inspiration-meta">FAVORIT KELUARGA</span><strong>Ayam bakar madu</strong><span class="inspiration-link">Temukan resep <span>↗</span></span></button>
+        </div>
+        <div id="results" class="results-grid hidden" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state hidden"><span>🍽️</span><h3>Belum ada resep yang cocok</h3><p>Ubah kata kunci atau coba metode pencarian lain, ya.</p></div>
+      </section>
+
+      <section class="about wrap" id="tentang">
+      <img src="./assets/tomat.svg" class="about-tomato" alt="" />
+
+        <div class="about-left"><div class="kicker">DI BALIK PENCARIAN</div><h2>Teknologi yang<br />mengerti <em>rasa.</em></h2><p>Rasantara memadukan pencarian kata dan kemiripan makna untuk menemukan resep yang relevan dengan kebutuhanmu.</p></div>
+        <div class="method-mini"><div class="method-step"><span>01</span><div><strong>BM25</strong><p>Pencocokan kata dan bagian resep.</p></div></div><div class="method-step"><span>02</span><div><strong>Dense Retrieval</strong><p>Mencari kemiripan makna kueri dan dokumen.</p></div></div><div class="method-step"><span>03</span><div><strong>Hybrid RRF</strong><p>Menggabungkan kekuatan dua pendekatan.</p></div></div></div>
+      </section>
+    </main>
+    <footer class="footer wrap"><a href="#beranda" class="footer-brand">✳ rasantara.</a><span>Eksperimen Information Retrieval • Resep Nusantara</span><a href="#beranda">Kembali ke atas ↑</a></footer>
+  </div>
+
+  <div class="modal hidden" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-shade" data-close></div>
+    <div class="modal-panel"><button type="button" class="modal-close" data-close aria-label="Tutup detail">×</button><div id="modalContent"></div></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.venv
+__pycache__
+*.pyc
+.env
+cache
+outputs
+tests
+*.ipynb
+data/korpus.csv
