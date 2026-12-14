@@ -1,2 +1,1 @@
-
-window.RASANTARA_API_URL = "https://ppc-parish-discuss-arrow.trycloudflare.com";
+window.RASANTARA_API_URL = "https://blake-letting-tapes-epinions.trycloudflare.com";
